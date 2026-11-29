@@ -119,3 +119,13 @@ Shri Ramswaroop Memorial University (SRMU)
 ## 📌 Repository
 
 [AgriVision – Smart Agriculture IoT Dashboard](https://github.com/vibhav90-svg/AgriVision-Smart-Agriculture-IoT)
+## 📸 Project Screenshots
+
+### Dashboard Overview
+![Dashboard Overview](screenshots/dashboard-overview.png)
+
+### Historical Analytics
+![Analytics](screenshots/analytics.png)
+
+### Smart Irrigation
+![Smart Irrigation](screenshots/smart-irrigation.png)
