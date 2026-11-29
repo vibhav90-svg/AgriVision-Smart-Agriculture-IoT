@@ -1,19 +1,21 @@
 
 // ======================================
 // AgriVision - Smart Agriculture IoT
-// Complete Sensor Simulation System
+// Live Backend Connected Version
 // ======================================
 
+// 1. Render Backend URL
 
-// 1. Initial Sensor Values
+const API_URL = "https://agrivision-smart-agriculture-iot.onrender.com";
+
+// 2. Initial Sensor Values
 
 let temperature = 28.5;
 let humidity = 65;
 let moisture = 72;
 let water = 80;
 
-
-// 2. Get HTML Elements
+// 3. Get HTML Elements
 
 const tempElement = document.getElementById("temperature");
 const humidityElement = document.getElementById("humidity");
@@ -22,18 +24,16 @@ const waterElement = document.getElementById("water");
 
 const irrigationStatus = document.getElementById("irrigationStatus");
 
-
-// 3. Common Status Updater
+// 4. Common Status Updater
 
 function setStatus(element, message, type) {
+    if (!element) return;
 
     element.textContent = message;
     element.className = type;
-
 }
 
-
-// 4. Update System Status
+// 5. Update System Status
 
 function updateSystemStatus() {
 
@@ -42,61 +42,40 @@ function updateSystemStatus() {
     const soilStatus = document.getElementById("soilStatus");
     const waterStatus = document.getElementById("waterStatus");
 
-    // Temperature Status
-
     if (temperature > 35) {
         setStatus(tempStatus, "Critical", "critical");
-    }
-    else if (temperature > 32) {
+    } else if (temperature > 32) {
         setStatus(tempStatus, "Warning", "warning");
-    }
-    else {
+    } else {
         setStatus(tempStatus, "Normal", "good");
     }
 
-
-    // Humidity Status
-
     if (humidity < 30 || humidity > 85) {
         setStatus(humidityStatus, "Critical", "critical");
-    }
-    else if (humidity < 40 || humidity > 75) {
+    } else if (humidity < 40 || humidity > 75) {
         setStatus(humidityStatus, "Warning", "warning");
-    }
-    else {
+    } else {
         setStatus(humidityStatus, "Good", "good");
     }
 
-
-    // Soil Moisture Status
-
     if (moisture < 30) {
         setStatus(soilStatus, "Critical", "critical");
-    }
-    else if (moisture < 45) {
+    } else if (moisture < 45) {
         setStatus(soilStatus, "Warning", "warning");
-    }
-    else {
+    } else {
         setStatus(soilStatus, "Healthy", "good");
     }
 
-
-    // Water Level Status
-
     if (water < 20) {
         setStatus(waterStatus, "Critical", "critical");
-    }
-    else if (water < 40) {
+    } else if (water < 40) {
         setStatus(waterStatus, "Low", "warning");
-    }
-    else {
+    } else {
         setStatus(waterStatus, "Available", "good");
     }
-
 }
 
-
-// 5. Update Sensor Card Labels
+// 6. Update Sensor Card Labels
 
 function updateCardLabels() {
 
@@ -107,80 +86,68 @@ function updateCardLabels() {
 
     if (temperature > 35) {
         setStatus(tempCard, "● High temperature", "critical");
-    }
-    else if (temperature > 32) {
+    } else if (temperature > 32) {
         setStatus(tempCard, "● Temperature warning", "warning");
-    }
-    else {
+    } else {
         setStatus(tempCard, "● Normal condition", "good");
     }
 
     if (humidity < 30 || humidity > 85) {
         setStatus(humidityCard, "● Critical humidity", "critical");
-    }
-    else if (humidity < 40 || humidity > 75) {
+    } else if (humidity < 40 || humidity > 75) {
         setStatus(humidityCard, "● Humidity warning", "warning");
-    }
-    else {
+    } else {
         setStatus(humidityCard, "● Good condition", "good");
     }
 
     if (moisture < 30) {
         setStatus(soilCard, "● Soil is dry", "critical");
-    }
-    else if (moisture < 45) {
+    } else if (moisture < 45) {
         setStatus(soilCard, "● Low soil moisture", "warning");
-    }
-    else {
+    } else {
         setStatus(soilCard, "● Healthy soil", "good");
     }
 
     if (water < 20) {
         setStatus(waterCard, "● Critical water level", "critical");
-    }
-    else if (water < 40) {
+    } else if (water < 40) {
         setStatus(waterCard, "● Low water level", "warning");
-    }
-    else {
+    } else {
         setStatus(waterCard, "● Sufficient water", "good");
     }
-
 }
 
-
-// 6. Update AI Insight
+// 7. Update AI Insight
 
 function updateAIInsight() {
 
     const insight = document.getElementById("aiInsight");
 
+    if (!insight) return;
+
     if (moisture < 30) {
         insight.textContent =
             "Soil moisture is critically low. Irrigation is recommended immediately.";
-    }
-    else if (temperature > 35) {
+    } else if (temperature > 35) {
         insight.textContent =
             "High temperature detected. Monitor crop conditions and soil moisture.";
-    }
-    else if (water < 20) {
+    } else if (water < 20) {
         insight.textContent =
             "Water supply is critically low. Check the water storage tank.";
-    }
-    else if (moisture < 45) {
+    } else if (moisture < 45) {
         insight.textContent =
             "Soil moisture is decreasing. Monitor irrigation requirements.";
-    }
-    else {
+    } else {
         insight.textContent =
             "Your farm conditions are currently suitable for healthy crop growth.";
     }
-
 }
 
-
-// 7. Smart Irrigation Recommendation
+// 8. Smart Irrigation Recommendation
 
 function updateIrrigation() {
+
+    if (!irrigationStatus) return;
 
     if (moisture < 30) {
 
@@ -190,9 +157,7 @@ function updateIrrigation() {
         irrigationStatus.style.background = "#49251f";
         irrigationStatus.style.color = "#ff9c83";
 
-    }
-
-    else if (moisture < 45) {
+    } else if (moisture < 45) {
 
         irrigationStatus.textContent =
             "💧 Warning! Soil moisture is decreasing. Prepare irrigation.";
@@ -200,39 +165,32 @@ function updateIrrigation() {
         irrigationStatus.style.background = "#42351d";
         irrigationStatus.style.color = "#f5cf75";
 
-    }
-
-    else {
+    } else {
 
         irrigationStatus.textContent =
             "🌱 Soil moisture is healthy. Irrigation is not required.";
 
         irrigationStatus.style.background = "#203a29";
         irrigationStatus.style.color = "#83e69c";
-
     }
-
 }
 
-
-// 8. Update Dashboard
+// 9. Update Dashboard
 
 function updateDashboard() {
 
-    tempElement.textContent = temperature + "°C";
-    humidityElement.textContent = humidity + "%";
-    moistureElement.textContent = moisture + "%";
-    waterElement.textContent = water + "%";
+    if (tempElement) tempElement.textContent = temperature + "°C";
+    if (humidityElement) humidityElement.textContent = humidity + "%";
+    if (moistureElement) moistureElement.textContent = moisture + "%";
+    if (waterElement) waterElement.textContent = water + "%";
 
     updateSystemStatus();
     updateCardLabels();
     updateAIInsight();
     updateIrrigation();
-
 }
 
-
-// 9. Chart Initial Data
+// 10. Chart Initial Data
 
 let timeLabels = [];
 let temperatureData = [];
@@ -241,100 +199,81 @@ let moistureData = [];
 for (let i = 0; i < 7; i++) {
 
     timeLabels.push("Reading " + (i + 1));
-
     temperatureData.push(26 + Math.random() * 6);
-
     moistureData.push(40 + Math.random() * 40);
-
 }
 
-
-// 10. Create Live Chart
+// 11. Create Live Chart
 
 const chartCanvas = document.getElementById("sensorChart");
 
-const sensorChart = new Chart(chartCanvas, {
+let sensorChart = null;
 
-    type: "line",
+if (chartCanvas) {
 
-    data: {
+    sensorChart = new Chart(chartCanvas, {
 
-        labels: timeLabels,
+        type: "line",
 
-        datasets: [
+        data: {
+            labels: timeLabels,
 
-            {
-                label: "Temperature (°C)",
-                data: temperatureData,
-                borderColor: "#f5a65b",
-                backgroundColor: "rgba(245,166,91,0.1)",
-                borderWidth: 2,
-                tension: 0.4
-            },
-
-            {
-                label: "Soil Moisture (%)",
-                data: moistureData,
-                borderColor: "#65d989",
-                backgroundColor: "rgba(101,217,137,0.1)",
-                borderWidth: 2,
-                tension: 0.4
-            }
-
-        ]
-
-    },
-
-    options: {
-
-        responsive: true,
-        maintainAspectRatio: true,
-
-        plugins: {
-
-            legend: {
-                labels: {
-                    color: "#c5d2c8"
+            datasets: [
+                {
+                    label: "Temperature (°C)",
+                    data: temperatureData,
+                    borderColor: "#f5a65b",
+                    backgroundColor: "rgba(245,166,91,0.1)",
+                    borderWidth: 2,
+                    tension: 0.4
+                },
+                {
+                    label: "Soil Moisture (%)",
+                    data: moistureData,
+                    borderColor: "#65d989",
+                    backgroundColor: "rgba(101,217,137,0.1)",
+                    borderWidth: 2,
+                    tension: 0.4
                 }
-            }
-
+            ]
         },
 
-        scales: {
+        options: {
 
-            x: {
-                ticks: {
-                    color: "#84958a"
-                },
-                grid: {
-                    color: "#29382d"
+            responsive: true,
+            maintainAspectRatio: true,
+
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#c5d2c8"
+                    }
                 }
             },
 
-            y: {
-                ticks: {
-                    color: "#84958a"
+            scales: {
+                x: {
+                    ticks: { color: "#84958a" },
+                    grid: { color: "#29382d" }
                 },
-                grid: {
-                    color: "#29382d"
+                y: {
+                    ticks: { color: "#84958a" },
+                    grid: { color: "#29382d" }
                 }
             }
-
         }
+    });
+}
 
-    }
-
-});
-
-
-// 11. Update Chart
+// 12. Update Live Chart
 
 function updateChart() {
+
+    if (!sensorChart) return;
 
     const currentTime = new Date().toLocaleTimeString();
 
     sensorChart.data.labels.push(currentTime);
-
     sensorChart.data.datasets[0].data.push(temperature);
     sensorChart.data.datasets[1].data.push(moisture);
 
@@ -345,25 +284,18 @@ function updateChart() {
         sensorChart.data.datasets.forEach(dataset => {
             dataset.data.shift();
         });
-
     }
 
     sensorChart.update();
-
 }
 
-
-// 12. Generate Sensor Readings
-
-// 12. Fetch Sensor Data from FastAPI Backend
+// 13. Fetch Sensor Data from Render Backend
 
 async function generateSensorData() {
 
     try {
 
-        const response = await fetch(
-            "http://127.0.0.1:8000/api/sensors"
-        );
+        const response = await fetch(`${API_URL}/api/sensors`);
 
         if (!response.ok) {
             throw new Error("Backend API request failed");
@@ -378,38 +310,35 @@ async function generateSensorData() {
 
         updateDashboard();
         updateChart();
+        updateLastUpdated();
 
-        console.log("Backend Sensor Data:", data);
+        console.log("Live Backend Sensor Data:", data);
 
     } catch (error) {
 
         console.error("Backend Connection Error:", error);
-
     }
-
 }
 
-// 13. Start Dashboard
+// 14. Start Dashboard
 
 updateDashboard();
-
-updateChart();
-generateSensorData();
-
-// Fetch first reading immediately
 generateSensorData();
 
 let monitoringInterval = setInterval(() => {
     generateSensorData();
-    updateLastUpdated();
 }, 3000);
 
 console.log("AgriVision Dashboard Started Successfully!");
 
+// 15. Sidebar Navigation
+
 const navigationLinks = document.querySelectorAll(".nav-link");
 
 navigationLinks.forEach(link => {
+
     link.addEventListener("click", function(event) {
+
         event.preventDefault();
 
         navigationLinks.forEach(item => {
@@ -432,7 +361,7 @@ navigationLinks.forEach(link => {
 
 console.log("Sidebar Navigation Activated!");
 
-// LIVE MONITORING CONTROLS
+// 16. Live Monitoring Controls
 
 const pauseBtn = document.getElementById("pauseBtn");
 const resumeBtn = document.getElementById("resumeBtn");
@@ -440,46 +369,52 @@ const monitoringStatus = document.getElementById("monitoringStatus");
 const lastUpdated = document.getElementById("lastUpdated");
 
 function updateLastUpdated() {
-    const now = new Date();
 
-    lastUpdated.textContent = now.toLocaleTimeString();
+    if (!lastUpdated) return;
+
+    lastUpdated.textContent = new Date().toLocaleTimeString();
 }
 
-pauseBtn.addEventListener("click", function() {
-    clearInterval(monitoringInterval);
+if (pauseBtn && resumeBtn) {
 
-    monitoringStatus.textContent = "Monitoring is paused";
-    monitoringStatus.style.color = "#f0b84b";
+    pauseBtn.addEventListener("click", function() {
 
-    pauseBtn.disabled = true;
-    resumeBtn.disabled = false;
-});
+        clearInterval(monitoringInterval);
 
-resumeBtn.addEventListener("click", function() {
-    clearInterval(monitoringInterval);
+        monitoringStatus.textContent = "Monitoring is paused";
+        monitoringStatus.style.color = "#f0b84b";
 
-    monitoringInterval = setInterval(() => {
+        pauseBtn.disabled = true;
+        resumeBtn.disabled = false;
+    });
+
+    resumeBtn.addEventListener("click", function() {
+
+        clearInterval(monitoringInterval);
+
         generateSensorData();
+
+        monitoringInterval = setInterval(() => {
+            generateSensorData();
+        }, 3000);
+
+        monitoringStatus.textContent = "Monitoring is active";
+        monitoringStatus.style.color = "#7ce99a";
+
         updateLastUpdated();
-    }, 3000);
 
-    monitoringStatus.textContent = "Monitoring is active";
-    monitoringStatus.style.color = "#7ce99a";
+        pauseBtn.disabled = false;
+        resumeBtn.disabled = true;
+    });
 
-    updateLastUpdated();
-
-    pauseBtn.disabled = false;
     resumeBtn.disabled = true;
-});
-
-// Initial button state
-resumeBtn.disabled = true;
+}
 
 updateLastUpdated();
 
 console.log("Live Monitoring Controls Activated!");
 
-// AUTOMATIC SMART ALERT SYSTEM
+// 17. Automatic Smart Alert System
 
 const alertList = document.getElementById("alertList");
 
@@ -487,6 +422,8 @@ let previousAlertState = "";
 let alertHistory = [];
 
 function updateAlertHistory() {
+
+    if (!alertList) return;
 
     const sensors = [
         { name: "Temperature", id: "tempStatus" },
@@ -514,11 +451,11 @@ function updateAlertHistory() {
             level: level,
             message: element.textContent.trim()
         };
+
     }).filter(Boolean);
 
     const currentState = JSON.stringify(currentAlerts);
 
-    // Only update history when sensor status changes
     if (currentState === previousAlertState) return;
 
     previousAlertState = currentState;
@@ -528,25 +465,28 @@ function updateAlertHistory() {
     );
 
     if (problemAlerts.length === 0) {
+
         alertHistory.unshift({
             name: "All Sensors Normal",
             level: "good",
             message: "All sensors are operating normally."
         });
+
     } else {
+
         problemAlerts.forEach(alert => {
+
             alertHistory.unshift({
                 name: alert.name + " Alert",
                 level: alert.level,
                 message: alert.message
             });
+
         });
     }
 
-    // Keep only the latest 5 alerts
     alertHistory = alertHistory.slice(0, 5);
 
-    // Display alerts
     alertList.innerHTML = "";
 
     alertHistory.forEach(alert => {
@@ -575,13 +515,12 @@ function updateAlertHistory() {
     });
 }
 
-// Check sensor status every 2 seconds
 updateAlertHistory();
 setInterval(updateAlertHistory, 2000);
 
 console.log("Smart Alert System Activated!");
 
-// MANUAL IRRIGATION CONTROL
+// 18. Manual Irrigation Control
 
 const pumpOnBtn = document.getElementById("pumpOnBtn");
 const pumpOffBtn = document.getElementById("pumpOffBtn");
@@ -591,7 +530,10 @@ let pumpIsOn = false;
 
 function updatePumpStatus() {
 
+    if (!pumpStatus || !pumpOnBtn || !pumpOffBtn) return;
+
     if (pumpIsOn) {
+
         pumpStatus.textContent = "Pump Status: ON 🟢";
         pumpStatus.style.color = "#4bdb7b";
 
@@ -599,6 +541,7 @@ function updatePumpStatus() {
         pumpOffBtn.disabled = false;
 
     } else {
+
         pumpStatus.textContent = "Pump Status: OFF 🔴";
         pumpStatus.style.color = "#f0b84b";
 
@@ -607,36 +550,38 @@ function updatePumpStatus() {
     }
 }
 
-// Turn pump ON
-pumpOnBtn.addEventListener("click", function() {
+if (pumpOnBtn && pumpOffBtn) {
 
-    pumpIsOn = true;
+    pumpOnBtn.addEventListener("click", function() {
+
+        pumpIsOn = true;
+        updatePumpStatus();
+
+        console.log("Irrigation Pump: ON (UI Simulation)");
+    });
+
+    pumpOffBtn.addEventListener("click", function() {
+
+        pumpIsOn = false;
+        updatePumpStatus();
+
+        console.log("Irrigation Pump: OFF (UI Simulation)");
+    });
+
     updatePumpStatus();
-
-    console.log("Irrigation Pump: ON");
-});
-
-// Turn pump OFF
-pumpOffBtn.addEventListener("click", function() {
-
-    pumpIsOn = false;
-    updatePumpStatus();
-
-    console.log("Irrigation Pump: OFF");
-});
-
-// Initial pump status
-updatePumpStatus();
+}
 
 console.log("Manual Irrigation Control Activated!");
 
-// AGRIVISION AI FARMING ASSISTANT
+// 19. AgriVision AI Farming Assistant
 
 const chatInput = document.getElementById("chatInput");
 const sendChatBtn = document.getElementById("sendChatBtn");
 const chatMessages = document.getElementById("chatMessages");
 
 function addChatMessage(message, className) {
+
+    if (!chatMessages) return;
 
     const messageDiv = document.createElement("div");
 
@@ -653,83 +598,81 @@ function getFarmingResponse(question) {
     const q = question.toLowerCase();
 
     if (q.includes("soil") || q.includes("moisture")) {
+
         return "Maintain proper soil moisture for healthy crop growth. Check soil regularly and provide irrigation when moisture becomes low.";
-    }
 
-    else if (q.includes("water") || q.includes("irrigation")) {
+    } else if (q.includes("water") || q.includes("irrigation")) {
+
         return "Irrigate your crops according to soil moisture, crop type and weather conditions. Avoid overwatering to save water.";
-    }
 
-    else if (q.includes("temperature") || q.includes("weather")) {
+    } else if (q.includes("temperature") || q.includes("weather")) {
+
         return "Temperature affects crop growth. Monitor farm temperature regularly and provide suitable shade or ventilation when needed.";
-    }
 
-    else if (q.includes("humidity")) {
+    } else if (q.includes("humidity")) {
+
         return "Humidity affects plant growth and disease development. Maintain proper ventilation and monitor humidity regularly.";
-    }
 
-    else if (q.includes("crop")) {
+    } else if (q.includes("crop")) {
+
         return "Choose crops according to your soil type, local climate, water availability and farming season.";
-    }
 
-    else if (q.includes("fertilizer") || q.includes("nutrient")) {
+    } else if (q.includes("fertilizer") || q.includes("nutrient")) {
+
         return "Use fertilizers according to soil testing and crop requirements. Avoid excessive fertilizer application.";
-    }
 
-    else if (q.includes("hello") || q.includes("hi") || q.includes("hey")) {
+    } else if (q.includes("hello") || q.includes("hi") || q.includes("hey")) {
+
         return "Hello! Welcome to AgriVision AI. How can I help you with smart farming today?";
-    }
 
-    else {
+    } else {
+
         return "I can help with soil moisture, irrigation, temperature, humidity, crops and fertilizers. Please ask a farming-related question.";
     }
 }
 
 function sendChatMessage() {
 
+    if (!chatInput) return;
+
     const question = chatInput.value.trim();
 
-    if (question === "") {
-        return;
-    }
+    if (question === "") return;
 
-    // Display user message
     addChatMessage(question, "user-message");
 
-    // Get farming response
     const response = getFarmingResponse(question);
 
-    // Display bot response
     addChatMessage(response, "bot-message");
 
-    // Clear input
     chatInput.value = "";
 }
 
-// Send button click
-sendChatBtn.addEventListener("click", sendChatMessage);
+if (sendChatBtn && chatInput) {
 
-// Send message using Enter key
-chatInput.addEventListener("keydown", function(event) {
+    sendChatBtn.addEventListener("click", sendChatMessage);
 
-    if (event.key === "Enter") {
-        sendChatMessage();
-    }
+    chatInput.addEventListener("keydown", function(event) {
 
-});
+        if (event.key === "Enter") {
+            sendChatMessage();
+        }
+    });
+}
 
 console.log("AgriVision AI Assistant Activated!");
-// SENSOR HISTORY - Fetch Data from Backend
+
+// 20. Sensor History - Render Backend API
 
 async function loadSensorHistory() {
 
     const historyTable = document.getElementById("sensorHistoryTable");
 
+    if (!historyTable) return;
+
     try {
 
-        const response = await fetch(
-            "http://127.0.0.1:8000/api/sensors/history"
-        );
+        const response = await fetch(`${API_URL}/api/sensors/history`);
 
         if (!response.ok) {
             throw new Error("Unable to fetch sensor history");
@@ -739,7 +682,7 @@ async function loadSensorHistory() {
 
         historyTable.innerHTML = "";
 
-        if (result.history.length === 0) {
+        if (!result.history || result.history.length === 0) {
 
             historyTable.innerHTML = `
                 <tr>
@@ -756,16 +699,28 @@ async function loadSensorHistory() {
 
             const row = document.createElement("tr");
 
-            row.innerHTML = `
-                <td>${new Date(record.timestamp).toLocaleTimeString()}</td>
-                <td>${record.temperature} °C</td>
-                <td>${record.humidity} %</td>
-                <td>${record.soil_moisture} %</td>
-                <td>${record.water_level} %</td>
-            `;
+            const timeCell = document.createElement("td");
+            timeCell.textContent = new Date(record.timestamp).toLocaleTimeString();
+
+            const tempCell = document.createElement("td");
+            tempCell.textContent = record.temperature + " °C";
+
+            const humidityCell = document.createElement("td");
+            humidityCell.textContent = record.humidity + " %";
+
+            const moistureCell = document.createElement("td");
+            moistureCell.textContent = record.soil_moisture + " %";
+
+            const waterCell = document.createElement("td");
+            waterCell.textContent = record.water_level + " %";
+
+            row.appendChild(timeCell);
+            row.appendChild(tempCell);
+            row.appendChild(humidityCell);
+            row.appendChild(moistureCell);
+            row.appendChild(waterCell);
 
             historyTable.appendChild(row);
-
         });
 
     } catch (error) {
@@ -777,42 +732,28 @@ async function loadSensorHistory() {
                 <td colspan="5">Unable to load sensor history</td>
             </tr>
         `;
-
     }
-
 }
 
-
-// Load Sensor History
-
 loadSensorHistory();
-
-// Refresh history every 5 seconds
-
 setInterval(loadSensorHistory, 5000);
-// SMART ANALYTICS - Calculate Sensor Averages
+
+// 21. Smart Analytics - Calculate Sensor Averages
 
 async function loadSmartAnalytics() {
 
     try {
 
-        const response = await fetch(
-            "http://127.0.0.1:8000/api/sensors/history"
-        );
+        const response = await fetch(`${API_URL}/api/sensors/history`);
 
         if (!response.ok) {
             throw new Error("Analytics API request failed");
         }
 
         const result = await response.json();
-
         const records = result.history;
 
-        if (records.length === 0) {
-            return;
-        }
-
-        // Calculate Average Values
+        if (!records || records.length === 0) return;
 
         const avgTemperature =
             records.reduce((sum, item) => sum + item.temperature, 0) / records.length;
@@ -826,65 +767,55 @@ async function loadSmartAnalytics() {
         const avgWater =
             records.reduce((sum, item) => sum + item.water_level, 0) / records.length;
 
-        // Display Analytics
+        const avgTempElement = document.getElementById("avgTemperature");
+        const avgHumidityElement = document.getElementById("avgHumidity");
+        const avgMoistureElement = document.getElementById("avgMoisture");
+        const avgWaterElement = document.getElementById("avgWater");
 
-        document.getElementById("avgTemperature").textContent =
-            avgTemperature.toFixed(1) + " °C";
+        if (avgTempElement) {
+            avgTempElement.textContent = avgTemperature.toFixed(1) + " °C";
+        }
 
-        document.getElementById("avgHumidity").textContent =
-            avgHumidity.toFixed(1) + " %";
+        if (avgHumidityElement) {
+            avgHumidityElement.textContent = avgHumidity.toFixed(1) + " %";
+        }
 
-        document.getElementById("avgMoisture").textContent =
-            avgMoisture.toFixed(1) + " %";
+        if (avgMoistureElement) {
+            avgMoistureElement.textContent = avgMoisture.toFixed(1) + " %";
+        }
 
-        document.getElementById("avgWater").textContent =
-            avgWater.toFixed(1) + " %";
+        if (avgWaterElement) {
+            avgWaterElement.textContent = avgWater.toFixed(1) + " %";
+        }
 
     } catch (error) {
 
         console.error("Analytics Error:", error);
-
     }
-
 }
 
-
-// Load Analytics
-
 loadSmartAnalytics();
-
-// Refresh Analytics Every 5 Seconds
-
 setInterval(loadSmartAnalytics, 5000);
-// HISTORICAL SENSOR ANALYTICS
+
+// 22. Historical Sensor Analytics
 
 let temperatureHistoryChart = null;
 let moistureHistoryChart = null;
-
-
-// Load Historical Sensor Data
 
 async function loadHistoricalAnalytics() {
 
     try {
 
-        const response = await fetch(
-            "http://127.0.0.1:8000/api/sensors/history"
-        );
+        const response = await fetch(`${API_URL}/api/sensors/history`);
 
         if (!response.ok) {
             throw new Error("Unable to fetch historical data");
         }
 
         const result = await response.json();
-
         const records = result.history;
 
-        if (records.length === 0) {
-            return;
-        }
-
-        // Get latest 20 readings
+        if (!records || records.length === 0) return;
 
         const latestRecords = records.slice(-20);
 
@@ -892,128 +823,117 @@ async function loadHistoricalAnalytics() {
             new Date(record.timestamp).toLocaleTimeString()
         );
 
-        // Temperature Data
-
         const temperatures = latestRecords.map(record =>
             record.temperature
         );
-
-        // Humidity Data
 
         const humidities = latestRecords.map(record =>
             record.humidity
         );
 
-        // Soil Moisture Data
-
         const moistureValues = latestRecords.map(record =>
             record.soil_moisture
         );
 
-
-        // Temperature Chart
+        // Temperature History Chart
 
         const temperatureCanvas =
             document.getElementById("temperatureHistoryChart");
 
-        if (!temperatureCanvas) return;
+        if (temperatureCanvas) {
 
-        if (!temperatureHistoryChart) {
+            if (!temperatureHistoryChart) {
 
-            temperatureHistoryChart = new Chart(
-                temperatureCanvas,
-                {
-                    type: "line",
+                temperatureHistoryChart = new Chart(
+                    temperatureCanvas,
+                    {
+                        type: "line",
 
-                    data: {
-                        labels: labels,
+                        data: {
+                            labels: labels,
 
-                        datasets: [{
-                            label: "Temperature (°C)",
-                            data: temperatures,
-                            borderColor: "#54c98b",
-                            backgroundColor: "rgba(84, 201, 139, 0.15)",
-                            fill: true,
-                            tension: 0.4
-                        }]
-                    },
+                            datasets: [{
+                                label: "Temperature (°C)",
+                                data: temperatures,
+                                borderColor: "#54c98b",
+                                backgroundColor: "rgba(84, 201, 139, 0.15)",
+                                fill: true,
+                                tension: 0.4
+                            }]
+                        },
 
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        }
                     }
-                }
-            );
+                );
 
-        } else {
+            } else {
 
-            temperatureHistoryChart.data.labels = labels;
-            temperatureHistoryChart.data.datasets[0].data = temperatures;
-            temperatureHistoryChart.update();
-
+                temperatureHistoryChart.data.labels = labels;
+                temperatureHistoryChart.data.datasets[0].data = temperatures;
+                temperatureHistoryChart.update();
+            }
         }
 
-
-        // Humidity & Soil Moisture Chart
+        // Humidity and Soil Moisture Chart
 
         const moistureCanvas =
             document.getElementById("moistureHistoryChart");
 
-        if (!moistureCanvas) return;
+        if (moistureCanvas) {
 
-        if (!moistureHistoryChart) {
+            if (!moistureHistoryChart) {
 
-            moistureHistoryChart = new Chart(
-                moistureCanvas,
-                {
-                    type: "line",
+                moistureHistoryChart = new Chart(
+                    moistureCanvas,
+                    {
+                        type: "line",
 
-                    data: {
-                        labels: labels,
+                        data: {
+                            labels: labels,
 
-                        datasets: [
-                            {
-                                label: "Humidity (%)",
-                                data: humidities,
-                                borderColor: "#60a5fa",
-                                tension: 0.4
-                            },
-                            {
-                                label: "Soil Moisture (%)",
-                                data: moistureValues,
-                                borderColor: "#f0b84b",
-                                tension: 0.4
-                            }
-                        ]
-                    },
+                            datasets: [
+                                {
+                                    label: "Humidity (%)",
+                                    data: humidities,
+                                    borderColor: "#60a5fa",
+                                    tension: 0.4
+                                },
+                                {
+                                    label: "Soil Moisture (%)",
+                                    data: moistureValues,
+                                    borderColor: "#f0b84b",
+                                    tension: 0.4
+                                }
+                            ]
+                        },
 
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false
+                        }
                     }
-                }
-            );
+                );
 
-        } else {
+            } else {
 
-            moistureHistoryChart.data.labels = labels;
-            moistureHistoryChart.data.datasets[0].data = humidities;
-            moistureHistoryChart.data.datasets[1].data = moistureValues;
-            moistureHistoryChart.update();
+                moistureHistoryChart.data.labels = labels;
+                moistureHistoryChart.data.datasets[0].data = humidities;
+                moistureHistoryChart.data.datasets[1].data = moistureValues;
 
+                moistureHistoryChart.update();
+            }
         }
 
     } catch (error) {
 
         console.error("Historical Analytics Error:", error);
-
     }
-
 }
 
-
-// Start Historical Analytics
-
 loadHistoricalAnalytics();
-
 setInterval(loadHistoricalAnalytics, 5000);
+
+console.log("AgriVision Live Backend Integration Activated!");
