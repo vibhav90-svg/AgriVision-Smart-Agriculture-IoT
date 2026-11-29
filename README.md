@@ -129,3 +129,13 @@ Shri Ramswaroop Memorial University (SRMU)
 
 ### Smart Irrigation
 ![Smart Irrigation](screenshots/smart-irrigation.png)
+
+## 🌐 Live Demo
+
+**AgriVision – Smart Agriculture IoT Dashboard**
+
+[🚀 Open Live Dashboard](https://agrivision-dashboard.onrender.com)
+
+**Backend API:** [View API Documentation](https://agrivision-smart-agriculture-iot.onrender.com/docs)
+
+
